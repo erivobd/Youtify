@@ -28,18 +28,16 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      - name: Set up Android command-line tools
+      - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
           cmdline-tools-version: 15859902
           accept-android-sdk-licenses: true
-
-      - name: Install Android SDK packages
-        shell: bash
-        run: |
-          SDKMANAGER="$ANDROID_HOME/cmdline-tools/15859902/bin/sdkmanager"
-          yes | "$SDKMANAGER" --licenses >/dev/null
-          "$SDKMANAGER" "platform-tools" "platforms;android-37" "build-tools;35.0.0" "cmake;3.22.1"
+          packages: |
+            platform-tools
+            platforms;android-37
+            build-tools;35.0.0
+            cmake;3.22.1
 
       - name: Build Youtify debug APK
         run: |
