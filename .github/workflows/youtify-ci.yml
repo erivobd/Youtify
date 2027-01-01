@@ -41,11 +41,8 @@ jobs:
           set +o pipefail
           yes | "$SDKMANAGER" --licenses
           set -o pipefail
-          "$SDKMANAGER" --install \
-            "platform-tools" \
-            "platforms;android-37" \
-            "build-tools;35.0.0" \
-            "cmake;3.22.1"
+          "$SDKMANAGER" --install --channel=3 "platforms;android-37"
+          "$SDKMANAGER" --install "platform-tools" "build-tools;35.0.0" "cmake;3.22.1"
 
       - name: Build Youtify debug APK
         run: |
