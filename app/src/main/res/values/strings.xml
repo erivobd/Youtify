@@ -1655,4 +1655,9 @@
     <string name="connect_footer">Works on the same Wi-Fi or Ethernet network, on this phone\'s hotspot, and over USB tethering. A paired PC reconnects by itself, even after a restart or an IP address change.</string>
     <string name="connect_download_pc">Download Youtify for PC</string>
     <string name="connect_download_pc_subtitle">The desktop app, free on GitHub</string>
+
+    <!-- Stable resource IDs still referenced by Kotlin and widget metadata. -->
+    <string name="saved_to_bitchord_folder">Saved to Music/Youtify</string>
+    <string name="counted_on_device_with_bitchord">Counted on this device with Youtify</string>
+    <string name="widget_open_bitchord">Open Youtify</string>
 </resources>
