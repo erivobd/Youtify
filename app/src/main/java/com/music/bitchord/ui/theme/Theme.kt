@@ -20,20 +20,26 @@ import androidx.compose.ui.unit.sp
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppFont
 
-// Apple Music's signature red. No longer the primary accent, but kept for the
-// spots (Replay's rank badge) that want that specific red regardless of theme.
+// Youtify's signature mint-green accent. The red is retained only for
+// semantic badges whose meaning is explicitly red (for example Replay ranks).
 val AccentRed = Color(0xFFFA2D48)
 
+// Youtify dark palette, following the supplied emerald / near-black design reference.
 private val DarkColors = darkColorScheme(
-    primary = Color.White,
-    onPrimary = Color.Black,
-    background = Color.Black,
-    onBackground = Color.White,
-    surface = Color(0xFF0D0D0F),
-    onSurface = Color.White,
-    surfaceVariant = Color(0xFF1C1C1E),
-    onSurfaceVariant = Color(0xFF8E8E93),
-    outline = Color(0xFF2C2C2E),
+    primary = Color(0xFF20C875),
+    onPrimary = Color(0xFF04140C),
+    primaryContainer = Color(0xFF123B29),
+    onPrimaryContainer = Color(0xFFB8F5D2),
+    secondary = Color(0xFF70D9A4),
+    onSecondary = Color(0xFF062015),
+    background = Color(0xFF080D0B),
+    onBackground = Color(0xFFF5F7F5),
+    surface = Color(0xFF101713),
+    onSurface = Color(0xFFF5F7F5),
+    surfaceVariant = Color(0xFF18221C),
+    onSurfaceVariant = Color(0xFF9AA79F),
+    outline = Color(0xFF2A3A30),
+    error = Color(0xFFFF6B6B),
 )
 
 private val LightColors = lightColorScheme(
@@ -82,7 +88,7 @@ val SFProDisplay = FontFamily(
  * nothing for semibold titles at 18 to 24. The large titles had nothing to
  * measure against and follow the same trend.
  */
-private val BitChordTypography = Typography(
+private val YoutifyTypography = Typography(
     displayLarge = TextStyle(fontWeight = FontWeight.W800, fontSize = 34.sp, letterSpacing = (-0.5).sp),
     headlineLarge = TextStyle(fontWeight = FontWeight.W800, fontSize = 30.sp, letterSpacing = (-0.4).sp),
     headlineMedium = TextStyle(fontWeight = FontWeight.W700, fontSize = 22.sp, letterSpacing = (-0.25).sp),
@@ -175,7 +181,7 @@ fun BitChordTheme(
         typography = when {
             isPersian -> VazirmatnTypography
             font == AppFont.LEGACY -> LegacyTypography
-            else -> BitChordTypography
+            else -> YoutifyTypography
         },
         content = content,
     )
