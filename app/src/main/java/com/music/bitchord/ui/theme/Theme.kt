@@ -43,15 +43,19 @@ private val DarkColors = darkColorScheme(
 )
 
 private val LightColors = lightColorScheme(
-    primary = Color.Black,
+    primary = Color(0xFF159B5B),
     onPrimary = Color.White,
-    background = Color.White,
-    onBackground = Color.Black,
-    surface = Color(0xFFF7F7F9),
-    onSurface = Color.Black,
-    surfaceVariant = Color(0xFFF2F2F7),
-    onSurfaceVariant = Color(0xFF6E6E73),
-    outline = Color(0xFFE5E5EA),
+    primaryContainer = Color(0xFFD9F8E7),
+    onPrimaryContainer = Color(0xFF073A22),
+    secondary = Color(0xFF247B52),
+    onSecondary = Color.White,
+    background = Color(0xFFF5FAF7),
+    onBackground = Color(0xFF101B14),
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color(0xFF101B14),
+    surfaceVariant = Color(0xFFEAF3ED),
+    onSurfaceVariant = Color(0xFF526258),
+    outline = Color(0xFFD3E1D7),
 )
 
 /**
