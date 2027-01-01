@@ -38,7 +38,9 @@ jobs:
             find "$ANDROID_HOME/cmdline-tools" -maxdepth 3 -name sdkmanager -type f -print || true
             exit 1
           fi
-          yes | "$SDKMANAGER" --licenses >/dev/null
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses
+          set -o pipefail
           "$SDKMANAGER" --install \
             "platform-tools" \
             "platforms;android-37" \
