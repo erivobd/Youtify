@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-debug:
@@ -49,13 +49,26 @@ jobs:
           chmod +x ./gradlew
           ./gradlew --no-daemon assembleProdDebug
 
-      - name: Upload Youtify APK
+      - name: Upload Youtify APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Youtify-debug-apk
           path: app/build/outputs/apk/prod/debug/*.apk
           if-no-files-found: error
           retention-days: 7
+
+      - name: Publish direct APK download
+        if: github.ref == 'refs/heads/youtify-foundation' && github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: youtify-build-${{ github.run_number }}-${{ github.run_attempt }}
+          name: Youtify APK Build ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          make_latest: false
+          generate_release_notes: false
+          fail_on_unmatched_files: true
+          files: app/build/outputs/apk/prod/debug/*.apk
 
       - name: Upload Gradle reports on failure
         if: failure()
