@@ -7,16 +7,18 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: youtify-android-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
   build-debug:
+    name: Build Youtify Android APK
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env:
-      ANDROID_HOME: /usr/local/lib/android/sdk
-      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,27 +26,25 @@ jobs:
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
-          distribution: temurin
           java-version: '17'
-          cache: gradle
+          distribution: temurin
 
-      - name: Install Android SDK packages
-        shell: bash
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Write optional local properties
+        env:
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+          LISTEN_TOGETHER_SERVER: ${{ secrets.LISTEN_TOGETHER_SERVER }}
         run: |
-          set -euo pipefail
-          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          if [ ! -x "$SDKMANAGER" ]; then
-            echo "sdkmanager not found at $SDKMANAGER"
-            find "$ANDROID_HOME/cmdline-tools" -maxdepth 3 -name sdkmanager -type f -print || true
-            exit 1
-          fi
-          set +o pipefail
-          yes | "$SDKMANAGER" --licenses
-          set -o pipefail
-          "$SDKMANAGER" --install --channel=3 "platforms;android-37"
-          "$SDKMANAGER" --install "platform-tools" "build-tools;35.0.0" "cmake;3.22.1"
+          {
+            echo "LASTFM_API_KEY=$LASTFM_API_KEY"
+            echo "LASTFM_SECRET=$LASTFM_SECRET"
+            echo "LISTEN_TOGETHER_SERVER=$LISTEN_TOGETHER_SERVER"
+          } > local.properties
 
-      - name: Build Youtify debug APK
+      - name: Build Youtify production debug APK
         run: |
           chmod +x ./gradlew
           ./gradlew --no-daemon assembleProdDebug
@@ -55,4 +55,15 @@ jobs:
           name: Youtify-debug-apk
           path: app/build/outputs/apk/prod/debug/*.apk
           if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload Gradle reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtify-gradle-reports
+          path: |
+            **/build/reports/
+            **/build/outputs/logs/
+          if-no-files-found: ignore
           retention-days: 7
