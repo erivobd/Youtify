@@ -2382,29 +2382,25 @@ fun SettingsScreen(
         if (section == null && searchQuery.isBlank()) {
         Text(
             text = buildAnnotatedString {
-                append("bitchord $version  ")
+                append("Youtify $version  ")
                 val linkStyles = TextLinkStyles(
                     style = SpanStyle(
                         color = MaterialTheme.colorScheme.primary,
                         textDecoration = TextDecoration.Underline,
                     ),
                 )
+                withLink(LinkAnnotation.Url("https://github.com/erivobd/Youtify", linkStyles)) {
+                    append("Youtify")
+                }
+                append("  ")
                 withLink(LinkAnnotation.Url("https://github.com/TeamBitChord/BitChord", linkStyles)) {
-                    append("GitHub")
+                    append("Original project")
                 }
                 append("  ")
-                withLink(LinkAnnotation.Url("https://github.com/kushagrasinghx", linkStyles)) {
-                    append("Developer")
+                withLink(LinkAnnotation.Url("https://github.com/erivobd/Youtify/blob/youtify-foundation/LICENSE", linkStyles)) {
+                    append("GPL-3.0 license")
                 }
-                append("  ")
-                withLink(LinkAnnotation.Url("https://discord.gg/pDdKfrdHY6", linkStyles)) {
-                    append("Discord")
-                }
-                append("  ")
-                withLink(LinkAnnotation.Url("https://bitchord.kushagrasingh.in/", linkStyles)) {
-                    append("Website")
-                }
-                append("\n~YouTube Music & Listen Together Backend")
+                append("\nBased on BitChord · YouTube Music & Listen Together")
             },
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
