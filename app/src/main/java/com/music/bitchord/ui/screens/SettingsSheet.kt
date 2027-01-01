@@ -680,7 +680,7 @@ fun SettingsScreen(
                     title = exportDownloadsTitle,
                     checked = exportDownloads,
                     onCheckedChange = AppSettings::setExportDownloads,
-                    subtitle = "Music/BitChord".takeIf { exportDownloads },
+                    subtitle = "Music/Youtify".takeIf { exportDownloads },
                 )
             }
             val syncPlaylistsTitle = stringResource(R.string.sync_downloaded_playlists)
@@ -2393,14 +2393,9 @@ fun SettingsScreen(
                     append("Youtify")
                 }
                 append("  ")
-                withLink(LinkAnnotation.Url("https://github.com/TeamBitChord/BitChord", linkStyles)) {
-                    append("Original project")
-                }
-                append("  ")
                 withLink(LinkAnnotation.Url("https://github.com/erivobd/Youtify/blob/youtify-foundation/LICENSE", linkStyles)) {
-                    append("GPL-3.0 license")
+                    append("Open-source license")
                 }
-                append("\nBased on BitChord · YouTube Music & Listen Together")
             },
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
